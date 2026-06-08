@@ -1,0 +1,91 @@
+[package]
+name = "livex"
+version = "0.1.0"
+edition = "2021"
+description = "High-accuracy live host detection with minimum false negatives"
+license = "MIT"
+authors = ["livex contributors"]
+
+[[bin]]
+name = "livex"
+path = "src/main.rs"
+
+[lib]
+name = "livex"
+path = "src/lib.rs"
+
+[dependencies]
+# ── Async runtime ──────────────────────────────────────────────────────────────
+tokio = { version = "1", features = ["full"] }
+futures = "0.3"
+
+# ── CLI ────────────────────────────────────────────────────────────────────────
+clap = { version = "4", features = ["derive", "color", "env"] }
+
+# ── HTTP (HTTP/1.1 + HTTP/2 + HTTP/3) ─────────────────────────────────────────
+reqwest = { version = "0.12", default-features = false, features = [
+    "native-tls-alpn",
+    "http2",
+    "http3",
+    "gzip",
+    "deflate",
+    "stream",
+    "json",
+] }
+
+# ── HTTP/3 via QUIC ────────────────────────────────────────────────────────────
+# We rely on reqwest's http3 feature if needed, or we implement basic UDP probe
+
+# ── TLS for raw handshake probing ──────────────────────────────────────────────
+rustls = { version = "0.23", default-features = false, features = ["ring", "tls12", "std"] }
+tokio-rustls = "0.26"
+rustls-pki-types = "1"
+
+# ── TLS certificate parsing ────────────────────────────────────────────────────
+x509-parser = "0.15"
+
+# ── DNS resolver ───────────────────────────────────────────────────────────────
+hickory-resolver = { version = "0.24", features = ["tokio-runtime"] }
+
+# ── Serialization ──────────────────────────────────────────────────────────────
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# ── Output formatting ──────────────────────────────────────────────────────────
+colored = "2"
+
+# ── Hashing ────────────────────────────────────────────────────────────────────
+sha2 = "0.10"
+base64 = "0.22"
+
+# ── Error handling ─────────────────────────────────────────────────────────────
+anyhow = "1"
+thiserror = "1"
+
+# ── Logging / tracing ──────────────────────────────────────────────────────────
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+# ── Regex & lazy statics ───────────────────────────────────────────────────────
+regex = "1"
+once_cell = "1"
+
+# ── Utilities ──────────────────────────────────────────────────────────────────
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "5.0"
+
+# ── HTTP types (for h3 request building) ──────────────────────────────────────
+http = "1"
+bytes = "1"
+
+[dev-dependencies]
+tokio-test = "0.4"
+assert_cmd = "2"
+predicates = "3"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

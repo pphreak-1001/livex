@@ -1,0 +1,9 @@
+[net]
+retry = 10
+
+[http]
+timeout = 180
+multiplexing = false
+
+[build]
+rustflags = ["--cfg", "reqwest_unstable"]
