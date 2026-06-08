@@ -40,6 +40,11 @@
 - [Rust toolchain](https://rustup.rs/) (version 1.70 or higher)
 
 ### Build from Source
+
+> [!NOTE]
+> **Linux Users:** `livex` uses OpenSSL for maximum TLS cipher compatibility. You must install the OpenSSL development headers before compiling.
+> - **Ubuntu/Debian:** `sudo apt-get install pkg-config libssl-dev`
+> - **Fedora/RHEL:** `sudo dnf install pkgconf-pkg-config openssl-devel`
 ```bash
 # 1. Clone the repository
 git clone https://github.com/yourusername/livex.git
